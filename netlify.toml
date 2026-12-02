@@ -1,0 +1,41 @@
+# Build pelo Git na Netlify. Defina em Site settings > Environment variables:
+#   VITE_SUPABASE_URL      = https://SEU-PROJETO.supabase.co
+#   VITE_SUPABASE_ANON_KEY = chave "anon public" do projeto (é pública; a segurança está no banco)
+[build]
+  # --legacy-peer-deps: contorna um bug do npm 10 ("reading 'edgesOut'") com esta árvore de dependências
+  command = "npm install --legacy-peer-deps && npm run build"
+  publish = ".output/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Páginas pré-geradas são servidas direto; demais rotas (ex.: /reserva/<token>) usam o shell do app.
+[[redirects]]
+  from = "/*"
+  to = "/_shell.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://plausible.io; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+
+[[headers]]
+  for = "/versao.json"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/reserva/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Referrer-Policy = "no-referrer"

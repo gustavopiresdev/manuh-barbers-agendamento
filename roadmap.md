@@ -1,0 +1,13 @@
+# Tasks
+- [x] Set the business name to Manuhbarbers throughout the page.
+- [x] Expand cinematic motion throughout the existing page, respecting reduced motion.
+- [x] Verify animations, booking links and page rendering.
+- [x] Make viewport reveals gradual and repeatable while keeping free scrolling.
+- [x] Verify content disappears offscreen and reveals again when revisited.
+- [x] Audit the page for rendering, motion and navigation errors and fix confirmed defects.
+- [x] Recheck corrected flows and existing tests.
+- [x] Refine page copy with an elegant, distinctive voice and verify its presentation.
+- [x] Audit and correct typography and text layout across mobile, tablet and desktop.
+- [x] Integrate the supplied real photographs with faithful editorial framing.
+- [x] Refine the opening, gallery, narrative, navigation and purposeful cinematic motion.
+- [x] Verify real images, keyboard navigation, booking access and layouts across devices.

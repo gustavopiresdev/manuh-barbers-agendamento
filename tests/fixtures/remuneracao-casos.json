@@ -1,0 +1,18 @@
+{
+  "_sobre": "Casos de referência do cálculo. Usados pelo teste unitário (TypeScript) e pelo teste do banco (SQL), para provar que as duas implementações dão o mesmo resultado.",
+  "comissao": [
+    { "caso": "exemplo da missão: R$ 50,00 a 60%", "kind": "percentual", "percent_bp": 6000, "fixed_cents": null, "base": 5000, "esperado": 3000 },
+    { "caso": "40% de R$ 35,00", "kind": "percentual", "percent_bp": 4000, "fixed_cents": null, "base": 3500, "esperado": 1400 },
+    { "caso": "meio centavo arredonda para cima: 50% de R$ 0,01", "kind": "percentual", "percent_bp": 5000, "fixed_cents": null, "base": 1, "esperado": 1 },
+    { "caso": "abaixo de meio centavo arredonda para baixo: 33,33% de R$ 0,01", "kind": "percentual", "percent_bp": 3333, "fixed_cents": null, "base": 1, "esperado": 0 },
+    { "caso": "dízima: 33,33% de R$ 100,00", "kind": "percentual", "percent_bp": 3333, "fixed_cents": null, "base": 10000, "esperado": 3333 },
+    { "caso": "dízima com arredondamento: 12,5% de R$ 0,99", "kind": "percentual", "percent_bp": 1250, "fixed_cents": null, "base": 99, "esperado": 12 },
+    { "caso": "45,55% de R$ 47,90", "kind": "percentual", "percent_bp": 4555, "fixed_cents": null, "base": 4790, "esperado": 2182 },
+    { "caso": "0% não gera valor", "kind": "percentual", "percent_bp": 0, "fixed_cents": null, "base": 5000, "esperado": 0 },
+    { "caso": "100% repassa tudo", "kind": "percentual", "percent_bp": 10000, "fixed_cents": null, "base": 5000, "esperado": 5000 },
+    { "caso": "base zero", "kind": "percentual", "percent_bp": 6000, "fixed_cents": null, "base": 0, "esperado": 0 },
+    { "caso": "valor alto sem estouro: 60% de R$ 100.000,00", "kind": "percentual", "percent_bp": 6000, "fixed_cents": null, "base": 10000000, "esperado": 6000000 },
+    { "caso": "fixo independe da base", "kind": "fixo", "percent_bp": null, "fixed_cents": 1500, "base": 5000, "esperado": 1500 },
+    { "caso": "fixo com base zero", "kind": "fixo", "percent_bp": null, "fixed_cents": 1500, "base": 0, "esperado": 1500 }
+  ]
+}
