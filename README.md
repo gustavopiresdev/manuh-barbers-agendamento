@@ -129,8 +129,8 @@ O guia completo de configuração, com as regras do banco, o WhatsApp e os teste
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/gustavopiresdev/Sistema-de-agendamento-Administrativo-.git
-cd Sistema-de-agendamento-Administrativo-
+git clone https://github.com/gustavopiresdev/manuh-barbers-agendamento.git
+cd manuh-barbers-agendamento
 
 # 2. Instale as dependências
 npm install --legacy-peer-deps   # ou: bun install
